@@ -1,0 +1,15 @@
+choice	default	place in the paper
+Data release	PIAAC round 1 public-use files on the OECD server (dated 11 July 2016); US 2012 file	not stated; the paper cites "PIAAC (2012)"
+Countries	the 21 of Table 4; Belgium = Flanders and United Kingdom = England and Northern Ireland, as the files hold them	Table 4; footnote 6 drops the Russian Federation
+Method	US fractional probit with EM weights, then US coefficients applied to every country	par. 23-24 and footnote 3; probit and the linear index in the weights are not stated: the form that returns all 53 coefficients of Table 3 within one printed standard error (found in the census work on the companion article, after a miss there)
+Occupation match	one line for each 4-digit ISCO by SOC pair of the BLS crosswalk within the 2-digit ISCO	par. 23
+Survey weight in the US fit	final weight SPFWT0 times the duplicate weight	par. 23 says "replication weight"
+Variables and recodes	those of the companion work (Table 3 order; tasks as shares of work time 0, 1/30, 1/7, 4/7, 1; skills = mean of 10 plausible values; income = top two of six groups)	Annex A, par. 57-58; Table 2
+Education where the file has no B_Q01A (Canada, Estonia)	EDCAT7: 1-2 low, 3-5 medium, 6-7 high	not stated; agrees with the B_Q01A recode on every worker where both exist
+Model by country	A for 15; B (no payment scheme) for Austria and Ireland; C (no problem solving) for France, Italy, Spain; D for Canada	par. 60 names the models and Canada for D; the others follow from the variables each public-use file holds
+Sample outside the US	employed, complete cases on the model's variables, armed forces out where known; no occupation filter	par. 24, footnote 6
+US sample	employed, 2-digit ISCO 11-96, complete cases: 2041	par. 24
+High risk	predicted automatibility of at least 0.70	par. 27, 29
+Share within a country	plain share of the workers in the sample (survey weights: sensitivity S1)	not stated
+Average over countries	simple mean of the 21 country shares	abstract: "on average across the 21 OECD countries"
+UK and France top education codes	B_Q01A = 16 and D_Q12A = 15 read as missing in the frozen run; as high in the diagnostic after the result	not stated; the UK public-use file coarsens the top categories

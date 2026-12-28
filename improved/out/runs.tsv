@@ -1,0 +1,9 @@
+run	mean_share
+frozen: mean of 21 country shares	9.41
+S1 weighted within country	9.78
+S2 US occupation filter where the file has ISCO2C	9.42
+S3 Ireland left out (20 countries)	9.47
+S4 every country on Model D (Spain, France, Italy on C)	9.03
+T1 test: probabilities shuffled	0.51
+T2 test: logit, predicted probability in the weights	12.92
+T3 test: education reversed outside the US	8.39

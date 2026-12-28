@@ -1,0 +1,36 @@
+MAIN mean of 21 country shares: ours 9.41, paper 9 (abstract; mean of the printed Table 4 shares 8.95): PASSED
+Table 4 share: rounds to the printed integer in 20 of 21; within one point in 20 of 21; mean gap 0.67 points
+Table 4 mean: rounds to the printed integer in 18 of 21; within one point in 20 of 21; mean gap 0.99 points
+Table 4 median: rounds to the printed integer in 16 of 21; within one point in 20 of 21; mean gap 1.23 points
+correlation of country shares, ours and printed: 0.704
+lowest two ours: Korea, Estonia (paper text: Korea, Estonia); highest two ours: United Kingdom, Austria (paper text: Germany, Austria)
+  Austria          model B n  1915  share 12.06 yes  mean  43.1 yes  median  44.5 NO  weighted share 12.78
+  Belgium          model A n  1921  share  7.13 yes  mean  38.0 yes  median  35.4 yes  weighted share  6.94
+  Canada           model D n 10581  share  9.35 yes  mean  39.0 yes  median  37.3 yes  weighted share  9.58
+  Czech Republic   model A n  1537  share 10.15 yes  mean  44.6 NO  median  47.9 yes  weighted share  8.83
+  Denmark          model A n  3431  share  8.60 yes  mean  37.8 yes  median  33.8 yes  weighted share  9.95
+  Estonia          model A n  2182  share  6.37 yes  mean  35.9 yes  median  31.9 yes  weighted share  6.15
+  Finland          model A n  2476  share  6.58 yes  mean  35.5 yes  median  31.6 NO  weighted share  7.25
+  France           model C n  2272  share  8.85 yes  mean  38.1 yes  median  35.6 yes  weighted share  9.64
+  Germany          model A n  2232  share 12.01 yes  mean  42.8 yes  median  44.4 yes  weighted share 12.22
+  Ireland          model B n  1738  share  8.17 yes  mean  36.0 yes  median  32.2 yes  weighted share  9.86
+  Italy            model C n  1110  share  9.73 yes  mean  42.7 yes  median  44.8 NO  weighted share 11.99
+  Japan            model A n  1870  share  7.27 yes  mean  36.7 yes  median  34.6 yes  weighted share  7.32
+  Korea            model A n  1877  share  5.97 yes  mean  35.4 yes  median  32.5 NO  weighted share  6.20
+  Netherlands      model A n  2438  share  9.76 yes  mean  39.7 yes  median  39.3 yes  weighted share  9.83
+  Norway           model A n  2864  share  9.81 yes  mean  37.4 yes  median  33.6 yes  weighted share 10.86
+  Poland           model A n  1634  share  7.28 yes  mean  40.5 NO  median  40.2 yes  weighted share  5.60
+  Slovak Republic  model A n  1175  share 10.64 yes  mean  44.5 yes  median  48.2 yes  weighted share 10.45
+  Spain            model C n  1413  share 11.82 yes  mean  38.1 yes  median  35.4 yes  weighted share 11.23
+  Sweden           model A n  2270  share  7.44 yes  mean  35.9 yes  median  33.1 yes  weighted share  8.72
+  United Kingdom   model A n  1759  share 19.61 NO  mean  54.9 NO  median  56.2 NO  weighted share 20.97
+  United States    model A n  2041  share  8.97 yes  mean  37.8 yes  median  34.8 yes  weighted share  9.06
+Table 3, Model A on the US: 53 of 53 coefficients within one printed standard error
+frozen: mean of 21 country shares: 9.41
+S1 weighted within country: 9.78
+S2 US occupation filter where the file has ISCO2C: 9.42
+S3 Ireland left out (20 countries): 9.47
+S4 every country on Model D (Spain, France, Italy on C): 9.03
+T1 test: probabilities shuffled: 0.51 must miss 9: PASSED
+T2 test: logit, predicted probability in the weights: 12.92 must miss 9: PASSED
+T3 test: education reversed outside the US: 8.39 must miss 9: PASSED

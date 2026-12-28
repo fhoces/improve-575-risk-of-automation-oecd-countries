@@ -1,0 +1,83 @@
+FROZEN BEFORE ANY RESULT OUTSIDE THE US WAS COMPUTED. Mon Dec 28 14:41:30 PST 2026
+Study 575: Arntz, Gregory, Zierahn, "The Risk of Automation for Jobs in OECD Countries: A Comparative Analysis",
+OECD Social, Employment and Migration Working Paper 189 (2016), doi 10.1787/5jlz9h56dvq7-en.
+
+MAIN NUMBER
+ Abstract and par. 29: "on average across the 21 OECD countries, 9 % of jobs are automatable"; a job is at high risk when its
+ predicted automatibility is at least 70 percent (par. 27, 29). Country shares: Annex C, Table 4 (column "Share of People at High
+ Risk"), also Figure 3. The simple mean of the 21 printed shares in Table 4 is 8.95.
+ Ours: the simple (unweighted across countries) mean of the 21 country shares, each unrounded.
+
+MATCH RULES
+ Main: our 21-country mean rounds to 9 (the number has one digit, so the 4 percent band is replaced by rounding to the printed digit).
+ Secondary (reported, they do not carry the level alone): each country share rounds to its printed integer (count of 21) and is
+ within one point (count of 21); Table 4 mean and median automatibility per country round to the printed integer (counts);
+ par. 29 order: highest Germany and Austria (12), lowest Korea and Estonia (6).
+
+INPUTS (inputs/SOURCES.tsv)
+ PIAAC round 1 public-use files, CSV, https://webfs.oecd.org/piaac/cy1-puf-data/CSV/prg<cty>p1.csv for the 20 countries
+ (file dates on the server 11 July 2016, Slovakia and others the same day), and prgusap1_2012.csv for the US (taken from the
+ study-394 work, same address). Belgium = Flanders, United Kingdom = England and Northern Ireland, as in the PUF.
+ The paper does not name a release; the PUF on the server today is the one used. The authors (commissioned by the OECD) may have
+ used fuller files: see the model per country below.
+ Frey and Osborne (2013) appendix probabilities, read from their PDF; BLS ISCO-08 to SOC 2010 crosswalk (copy in the public
+ replication package of Tolan and others): both from the study-394 work, unchanged.
+
+METHOD (from the study-394 work, reused; its origin stated in the report)
+ US estimation: the code of row 394 (repository improve-394-revisiting-risk-of-automation) (run_all.py variables, design; after_the_miss.py EM), with the form that the second
+ check of 394 found closest to Table 3 of THIS paper (53 of 53 coefficients within one printed standard error): fractional probit
+ (GLM, Papke-Wooldridge, par. 23), EM weights from the standard normal density of (linear index x_i b - y_ij) (footnote 3),
+ times the final weight SPFWT0, start 1/J, stop when the largest change of a weight is below 1e-8. Duplicates: one line per
+ 4-digit ISCO by SOC pair of the BLS crosswalk within the 2-digit ISCO (par. 23). US sample: employed (C_D05 = 1), ISCO2C 11 to
+ 96, complete cases (par. 24): 2041 workers.
+ This form was chosen in study 394 AFTER its frozen run missed, by its fit to the printed Table 3 of this paper. It is frozen here
+ as the method; that is a choice made with the paper's coefficients in view, stated as such.
+ Regressors and recodes: exactly those of the code of row 394 (code/run_all.py of the repository improve-394-revisiting-risk-of-automation) (Table 3 order; tasks as shares of work time with
+ 0, 1/30, 1/7, 4/7, 1 over all 39 task questions; skills = mean of 10 plausible values; income = YEARLYINCPR >= 5; etc.).
+ Prediction: automatibility = Phi(x_i b) with the US coefficients; high risk = automatibility >= 0.70.
+
+COUNTRY MODELS (par. 60: Model B without payment scheme, C without problem solving, D without payment scheme and educational
+ job requirements; D is the Canadian one). Each is re-estimated on the US with the same EM, on the US complete cases of its own
+ variables. Assignment by what the PUF of each country holds (checked before this note, from availability among the employed):
+  A: bel cze deu dnk est fin gbr jpn kor nld nor pol svk swe usa
+  B: aut (no D_Q16A, payment scheme)
+  C: esp fra ita (no problem-solving scores)
+  D: can (no D_Q12A, no D_Q16A)
+  E (ours, not in the paper): irl, the PUF has no YEARLYINCPR; Model A without income. Marked as a deviation.
+ Education: the 394 recode of B_Q01A (1-4 low, 5-11 medium, 12-14 high, 15 missing); can and est have no B_Q01A in the PUF and
+ use EDCAT7 (1-2 low, 3-5 medium, 6-7 high), which agrees with the B_Q01A recode on 100.0 percent of employed workers in every
+ country where both exist (checked before this note).
+
+SAMPLES OUTSIDE THE US (paper: apply the model to the PIAAC data of other countries, par. 24; complete cases on all relevant
+ variables, footnote 6). Employed (C_D05 = 1), complete cases on the country model's variables, armed forces out where known
+ (ISCO1C = 0). No occupation filter, because aut, can, est and fin have no 2-digit ISCO in the PUF and the prediction needs none.
+ US share: its estimation sample (2041), as par. 24 defines it.
+ Shares, means, medians: unweighted within a country (the 9 percent of the US returns as a plain share of the 2041 in study 394,
+ and the authors' workbook for 394 holds plain counts). Average over countries: simple mean.
+
+SENSITIVITY (reported, never chosen after the fact)
+ S1 shares with SPFWT0 within each country. S2 the US occupation filter (ISCO2C 11-96) where the PUF has ISCO2C.
+ S3 Ireland left out (20-country mean). S4 every country with the model of its PUF variables but Model A coefficients... no:
+ S4 every country with Model D (the one model all PUFs support save Ireland's income), as a robustness of the model choice.
+
+TESTS THAT MUST FAIL (the main rule must not pass)
+ T1 Frey-Osborne probabilities shuffled across SOC codes (seed 575): mean must not round to 9.
+ T2 the frozen form of study 394 (logit, predicted probability in the weights), which gave 11.9 for the US: must not round to 9.
+ T3 planted error: education categories reversed (low <-> high) in the other countries: reported; expected to move the mean.
+ A test that passes the main rule is reported as such and weakens the check.
+
+ALREADY SEEN BEFORE THIS NOTE
+ From study 394 with this form: US share 8.97 percent, mean 37.8, median 34.8 (Table 4 US row: 9, 38, 35). No other country.
+ Table 4 printed values (read in the paper). Availability of variables in the 21 PUFs (no model run on them).
+
+ADDED Mon Dec 28 14:43:18 PST 2026, BEFORE ANY COUNTRY RESULT WAS SEEN (the first run stopped on Ireland with no complete case, before any table):
+ The note above misread the availability table: Ireland's public-use file lacks D_Q16A (payment scheme), not YEARLYINCPR
+ (income is answered by 90 percent of employed workers). Ireland therefore takes the paper's Model B, like Austria. Model E
+ (ours) is not used by any country; it stays in the code and is reported as unused. S4 puts Ireland on Model D like the others.
+ S3 (Ireland left out) stays as written, now a plain robustness line.
+
+ADDED Mon Dec 28 14:43:32 PST 2026, AFTER THE MAIN NUMBER WAS SEEN (9.41): S4 could not run as written, Model D keeps problem solving, which the
+ files of Spain, France and Italy lack. S4 is run as: Model D for every country whose file has problem-solving scores; Spain,
+ France and Italy stay on Model C. This changes a sensitivity line only, not the main number.
+
+[Public copy, 28 December 2026: two mentions of a local working folder were replaced by the name of the public repository of row 394. Nothing else changed.]
