@@ -5,8 +5,8 @@
 | Study | The Risk of Automation for Jobs in OECD Countries: A Comparative Analysis |
 | Authors | Melanie Arntz, Terry Gregory and Ulrich Zierahn, 2016 |
 | Version used | OECD Social, Employment and Migration Working Paper 189, https://doi.org/10.1787/5jlz9h56dvq7-en |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 6 of 7: code written by the census project runs from the public survey files and the printed Frey-Osborne probabilities, and the main number matches; marks "our code", "model form chosen with Table 3 of this paper in view" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 5 of 6: code written by the census project runs from the public survey files and the printed Frey-Osborne probabilities, and the main number matches; marks "our code", "model form chosen with Table 3 of this paper in view" |
 | Date | 28 December 2026 |
 | Done by | Claude Opus 5.5 (search, code, checks, report), under the census project's improvement protocol |
 | Cost | 5.19 dollars at API list prices: 2.58 for the searches, the code and its checks and 2.61 for the second check and this repository |
