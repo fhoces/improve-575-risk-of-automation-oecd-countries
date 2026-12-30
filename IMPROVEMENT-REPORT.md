@@ -6,10 +6,24 @@
 | Authors | Melanie Arntz, Terry Gregory and Ulrich Zierahn, 2016 |
 | Version used | OECD Social, Employment and Migration Working Paper 189, https://doi.org/10.1787/5jlz9h56dvq7-en |
 | Census score before | 2 of 6: method described in detail; no code or data published |
-| Census score after | 5 of 6: code written by the census project runs from the public survey files and the printed Frey-Osborne probabilities, and the main number matches; marks "our code", "model form chosen with Table 3 of this paper in view" |
+| Census score after | 5 of 6: code written by the census project runs from the public survey files and the printed Frey-Osborne probabilities; since 29 December 2026 the level rests on the project lead's ruling on forms found after a miss (note of 29 December 2026 below); marks "our code", "model form chosen with Table 3 of this paper in view", "form chosen after the miss" |
 | Date | 28 December 2026 |
 | Done by | Claude Opus 5.5 (search, code, checks, report), under the census project's improvement protocol |
 | Cost | 5.19 dollars at API list prices: 2.58 for the searches, the code and its checks and 2.61 for the second check and this repository |
+
+## Note of 29 December 2026: the level under the full match rule
+
+On 29 December 2026 the project lead ruled that every improvement is scored by the full match rule of the census project: within
+4 percent of the printed number in the same direction, and, when the printed number has one or two digits, it must also round to the
+printed digits. A number that rounds to the printed one but lies outside the 4 percent band is a miss. The frozen result, 9.41 percent
+against the printed 9, rounds to 9 but is 4.6 percent above it, so on its own it is now a miss.
+
+The level stays at 5 under another ruling of the project lead (25 December 2026): a form found after a miss that gives the printed main
+numbers raises the level from 4 to 5, with the mark "form chosen after the miss". Here that form is the frozen chain with the two top
+codes of the United Kingdom's public file read as the highest category of education (the diagnostic of section 4, from
+`improved/code/diagnostic_after_result.py`, confirmed by the second check). It gives a mean of 8.96 percent over the 21 countries,
+0.4 percent from the printed 9 and rounding to it, and 10.14 percent for the United Kingdom against the printed 10. The frozen result
+stays on record as a miss.
 
 ## 1. Summary
 The authors published no code and no data. This repository adds code that goes from the public files of the OECD Survey of Adult Skills (PIAAC, first round) and the printed Frey-Osborne probabilities to the share of workers at high risk of automation in each of the 21 countries. The mean of the 21 shares is 9.41 percent, which rounds to the 9 percent of the abstract, and 20 of the 21 country shares round to the integer printed in Table 4. The one miss is the United Kingdom, at 19.6 percent against the printed 10, and it stays the result. A diagnostic written after the result found the cause: two coarsened education codes in the UK public file, which the recode fixed beforehand reads as missing. Read as the top category, they give 10.14 percent.
