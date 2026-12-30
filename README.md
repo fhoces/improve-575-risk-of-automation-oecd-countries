@@ -6,10 +6,11 @@ OECD Social, Employment and Migration Working Paper 189, 2016.
 
 This repository holds one improvement made by the census of quantitative analyses of AI and the US economy: Python code, written by the
 census project from the paper, that goes from the public files of the OECD Survey of Adult Skills to the share of workers at high risk of
-automation in each of the 21 countries of the paper. The study scores 5 of 6 on the census scale. Since 29 December 2026 this rests on
-the project lead's ruling on forms found after a miss: the frozen mean, 9.41 percent, rounds to the printed 9 but lies outside the 4 percent
-band, and the same chain with two education codes of the United Kingdom's file read as the top category gives 8.96 (see the note of
-29 December 2026 in the report). Everything is in `improved/`. It holds none of the authors' materials and no input data.
+automation in each of the 21 countries of the paper. The study scores 5 of 6 on the census scale. Under the match rule in force since 29 December 2026
+(within 10 percent of the printed number, same direction), the frozen mean, 9.41 percent, 4.6 percent above the printed 9, matches. Under
+the earlier rule (4 percent, and rounding to the printed digits) it was a miss, and the level rested on the project lead's ruling on forms
+found after a miss: the same chain with two education codes of the United Kingdom's file read as the top category gives 8.96 (see the
+notes of 29 December 2026 in the report). Everything is in `improved/`. It holds none of the authors' materials and no input data.
 
 ## Where to get the original materials
 
