@@ -6,7 +6,7 @@
 | Authors | Melanie Arntz, Terry Gregory and Ulrich Zierahn, 2016 |
 | Version used | OECD Social, Employment and Migration Working Paper 189, https://doi.org/10.1787/5jlz9h56dvq7-en |
 | Census score before | 2 of 6: method described in detail; no code or data published |
-| Census score after | 5 of 6: code written by the census project runs from the public survey files and the printed Frey-Osborne probabilities; since 29 December 2026 the level rests on the project lead's ruling on forms found after a miss (note of 29 December 2026 below); marks "our code", "model form chosen with Table 3 of this paper in view", "form chosen after the miss" |
+| Census score after | 5 of 6: code written by the census project runs from the public survey files and the printed Frey-Osborne probabilities; the frozen mean matches under the 10 percent match rule (notes of 29 and 30 December 2026 below); marks "our code", "model form chosen with Table 3 of this paper in view" |
 | Date | 28 December 2026 |
 | Done by | Claude Opus 5.5 (search, code, checks, report), under the census project's improvement protocol |
 | Cost | 5.19 dollars at API list prices: 2.58 for the searches, the code and its checks and 2.61 for the second check and this repository |
@@ -103,3 +103,7 @@ There is no folder with files of the authors.
 ## Note of 29 December 2026: the 10 percent match rule
 
 On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. The rules for a match stated in this file are those in force when it was written (within 4 percent, and in some cases rounding to the printed digits). Under the new rule the level of this study, 5 of 6, does not change. The frozen mean, 9.41 percent, is 4.6 percent above the printed 9, so under this rule it matches on its own; the frozen share of the United Kingdom, 19.6 against 10, still misses. The form found after the miss gives 8.96 percent and 10.14 for the United Kingdom, as before.
+
+## Note of 30 December 2026: the mark "form chosen after the miss" dropped
+
+On 30 December 2026 the project lead dropped the mark "form chosen after the miss" for this study. Under the match rule in force since 29 December 2026 (within 10 percent of the printed number, same direction) the form fixed before the run matches on its own: a mean of 9.41 percent against the printed 9, 4.6 percent above, with 20 of the 21 country shares within 10 percent of Table 4 (the United Kingdom, 19.6 against 10, misses). The level rests on that form. The reading of two education codes of the United Kingdom's file found after the result (mean 8.96, United Kingdom 10.14) stays on record as a diagnostic. The level, 5 of 6, does not change.
